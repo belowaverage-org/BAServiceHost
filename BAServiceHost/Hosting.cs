@@ -28,20 +28,12 @@ public static class Entrypoint
         }
         appBuilder.Services.AddHostedService<Info>();
 
-        if (Directory.Exists("Services"))
+        foreach (Type type in Self.GetTypes())
         {
-            IEnumerable<string> serviceFiles = Directory.EnumerateFiles("Services", "*.dll", SearchOption.TopDirectoryOnly);
-            foreach (string serviceFile in serviceFiles)
-            {
-                Assembly serviceAssembly = Assembly.LoadFile(serviceFile);
-                foreach (Type type in serviceAssembly.GetTypes())
-                {
-                    if (type.BaseType != typeof(BackgroundService)) continue;
-                    //if (type.Namespace != "belowaverage.Service") continue;
-                    Services.Add(type);
-                    appBuilder.Services.AddSingleton(typeof(IHostedService), type);
-                }
-            }
+            if (type.BaseType != typeof(BackgroundService)) continue;
+            if (type.Namespace != "belowaverage.Service") continue;
+            Services.Add(type);
+            appBuilder.Services.AddSingleton(typeof(IHostedService), type);
         }
         
         IHost app = appBuilder.Build();
