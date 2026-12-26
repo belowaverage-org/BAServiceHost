@@ -1,18 +1,19 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<OutputType>Exe</OutputType>
+		<OutputType>exe</OutputType>
 		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Optimize>true</Optimize>
 		<Nullable>enable</Nullable>
 		<NoWin32Manifest>true</NoWin32Manifest>
 		<IncludeSymbols>false</IncludeSymbols>
-		<ProduceReferenceAssembly>False</ProduceReferenceAssembly>
+		<ProduceReferenceAssembly>false</ProduceReferenceAssembly>
 		<IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-		<RootNamespace>belowaverage</RootNamespace>
+		<AssemblyName>BAServiceHost</AssemblyName>
+		<RootNamespace>belowaverage.Service</RootNamespace>
 		<Company>below average</Company>
-		<Description>$(MSBuildProjectName)</Description>
+		<AssemblyTitle>$(MSBuildProjectName)</AssemblyTitle>
 		<Copyright>$(Company) (C) $([System.DateTime]::Now.Year)</Copyright>
 		<Version>$([System.DateTime]::Now.ToString("yyyy.MM.dd.HHmm"))</Version>
 		<FileVersion>$(Version)</FileVersion>
